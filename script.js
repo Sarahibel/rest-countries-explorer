@@ -11,7 +11,10 @@ async function fetchCountries() {
 
     countries.forEach(function (country) {
       const card = document.createElement("article");
+
+      //dataset it allows us to store additional information inside an HTML element
       card.classList.add("country-card");
+      card.dataset.region = country.region;
       const flag = document.createElement("img");
       flag.src = country.flag.url_png;
       flag.alt = "Flag of " + country.names.common;
@@ -40,3 +43,23 @@ async function fetchCountries() {
 }
 
 fetchCountries();
+
+// Search and region filtering
+const searchInput = document.getElementById("search");
+const regionFilter = document.getElementById("region");
+
+function filterCountries() {
+  const search = searchInput.value.trim().toLowerCase();
+  const region = regionFilter.value;
+
+  document.querySelectorAll(".country-card").forEach(function (card) {
+    const name = card.querySelector("h2").textContent.toLowerCase();
+
+    const matchesRegion = region === "All" || card.dataset.region === region;
+
+    card.hidden = !(name.includes(search) && matchesRegion);
+  });
+}
+
+searchInput.addEventListener("input", filterCountries);
+regionFilter.addEventListener("change", filterCountries);
