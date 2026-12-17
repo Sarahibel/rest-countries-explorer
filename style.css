@@ -91,3 +91,19 @@ main {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     padding-bottom: 30px;
 }
+/* Dark mode */
+body.dark-mode {
+    background-color: hsl(207, 26%, 17%);
+    color: white;
+}
+body.dark-mode header,
+body.dark-mode .country-card,
+body.dark-mode input,
+body.dark-mode select {
+    background-color: hsl(209, 23%, 22%);
+    color: white;
+}
+
+body.dark-mode input::placeholder {
+    color: white;
+}

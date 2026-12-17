@@ -63,3 +63,24 @@ function filterCountries() {
 
 searchInput.addEventListener("input", filterCountries);
 regionFilter.addEventListener("change", filterCountries);
+//Implement dark and light mode
+// Toggle dark and light mode
+const themeButton = document.getElementById("theme-toggle");
+
+// Restore the saved theme
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark-mode");
+  themeButton.textContent = "☀️ Light Mode";
+}
+
+themeButton.addEventListener("click", function () {
+  document.body.classList.toggle("dark-mode");
+
+  if (document.body.classList.contains("dark-mode")) {
+    themeButton.textContent = "☀️ Light Mode";
+    localStorage.setItem("theme", "dark");
+  } else {
+    themeButton.textContent = "🌙 Dark Mode";
+    localStorage.setItem("theme", "light");
+  }
+});
