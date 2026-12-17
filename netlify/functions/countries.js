@@ -33,6 +33,7 @@ exports.handler = async function () {
       body: JSON.stringify(countries),
     };
   } catch (error) {
+    console.error("API request failed:", error.message);
     // Send a helpful message if the request fails
     return {
       statusCode: 500,
