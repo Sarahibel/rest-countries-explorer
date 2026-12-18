@@ -1,4 +1,4 @@
-Project description and challenges
+**\*** Project description and challenges **\***
 
 For my project, I used HTML, CSS and JavaScript to build a website where you can look up countries. I used the REST Countries API to get the flags and information about each country.
 
@@ -16,3 +16,15 @@ Another thing I had to figure out was how to use my API key without putting it o
 You can try my website here
 
 https://rest-countries-explorer-d8e3.netlify.app/
+
+\***\* What I learned from this project \*\***
+
+Working on this project helped me understand how HTML, CSS and JavaScript work together to build an interactive website. I learned how to fetch data from an API, understand the structure of the response and display the information dynamically using DOM manipulation.
+
+I also became more comfortable working with arrays and JavaScript methods like forEach(), find(), map() and join(). I learned how to pass information between pages using URL parameters and how to save user preferences using localStorage.
+
+One of the most valuable things I learned was how to protect an API key using environment variables and Netlify Functions. I also learned about pagination and caching and why it is important to avoid unnecessary API requests.
+
+This project taught me that debugging is a big part of coding. Sometimes a small detail, like an incorrect property name or missing data, can affect the whole application. I learned to check the console, inspect the API response and break problems into smaller steps.
+
+My biggest takeaway is that I don't have to know everything before starting a project. I can learn new concepts along the way, research what I don't understand and apply what I learn to solve problems.
