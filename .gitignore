@@ -13,3 +13,12 @@
 
 # Avoid your project being littered with annoying .DS_Store files!
 .DS_Store
+# Environment variables
+.env
+.env.local
+
+# Netlify local files
+.netlify/
+
+# Dependencies
+node_modules/
