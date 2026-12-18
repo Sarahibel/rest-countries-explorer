@@ -10,8 +10,9 @@ async function fetchCountries() {
     const container = document.getElementById("countries");
 
     countries.forEach(function (country) {
-      const card = document.createElement("article");
-
+      const card = document.createElement("a");
+      card.href =
+        "details.html?code=" + (country.codes.alpha_3 || country.uuid);
       //dataset it allows us to store additional information inside an HTML element
       card.classList.add("country-card");
       card.dataset.region = country.region;
@@ -44,7 +45,7 @@ async function fetchCountries() {
 
 fetchCountries();
 
-// Search and region filtering
+// // Search and region filtering
 const searchInput = document.getElementById("search");
 const regionFilter = document.getElementById("region");
 
@@ -60,9 +61,9 @@ function filterCountries() {
     card.hidden = !(name.includes(search) && matchesRegion);
   });
 }
-
 searchInput.addEventListener("input", filterCountries);
 regionFilter.addEventListener("change", filterCountries);
+
 //Implement dark and light mode
 // Toggle dark and light mode
 const themeButton = document.getElementById("theme-toggle");

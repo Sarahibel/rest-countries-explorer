@@ -90,6 +90,8 @@ main {
     overflow: hidden;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     padding-bottom: 30px;
+    text-decoration: none;
+    color: inherit;
 }
 /* Dark mode */
 body.dark-mode {
@@ -106,4 +108,97 @@ body.dark-mode select {
 
 body.dark-mode input::placeholder {
     color: white;
+}
+/* Country details page */
+#country-details {
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /*creates two equal columns*/
+    column-gap: 60px;
+    align-items: start;
+}
+
+#country-details img {
+    width: 100%;
+    grid-row: 1 / 9; /*makes the flag span eight rows */
+}
+
+#country-details h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+#country-details p {
+    font-size: 16px;
+    margin: 6px 0;
+}
+/* Back button and border links */
+main > a,
+.borders a {
+    display: inline-block;
+    text-decoration: none;
+    color: inherit;  
+    background-color: white;
+    padding: 8px 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+}
+
+.borders {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+/* Dark mode */
+body.dark-mode main > a,
+body.dark-mode .borders a {
+    background-color: hsl(209, 23%, 22%);
+}
+/* Back button and border countries */
+main > a,
+.borders a {
+    display: inline-block;
+    text-decoration: none;
+    color: inherit;
+    background-color: white;
+    padding: 8px 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.borders {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Dark mode for buttons */
+body.dark-mode main > a,
+body.dark-mode .borders a {
+    background-color: hsl(209, 23%, 22%);
+}
+/* Mobile device responsiveness*/
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 16px;
+    }
+
+    header button {
+        font-size: 14px;
+    }
+
+    #country-details {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    #country-details img {
+        grid-row: auto;
+        margin-bottom: 20px;
+    }
 }

@@ -29,7 +29,11 @@ exports.handler = async function () {
     // Send the countries to the webpage
     return {
       statusCode: 200,
-      headers: { "Access-Control-Allow-Origin": "*" },
+      headers: {
+        "Access-Control-Allow-Origin": "*",
+        "Content-Type": "application/json",
+        "Netlify-CDN-Cache-Control": "public, durable, max-age=86400",
+      },
       body: JSON.stringify(countries),
     };
   } catch (error) {
